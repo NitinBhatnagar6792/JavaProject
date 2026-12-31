@@ -28,25 +28,30 @@ public class OptionalTest {
 		 * If the Optional on which or() method called is non-empty, it returns that Optional.
 		 * If it is empty, it invokes the provided supplier and returns its result.
 		 */
-		System.out.println("coffee.or(supplier) \t\t= "+coffee.or(supplier));
+		System.out.println("coffee.or() \t\t= "+coffee.or(supplier));
 		
 		/*
 		 * If the Optional on which orElse() method called is non-empty, it returns the value inside the optional.
 		 * If it is empty, it returns the fallback value.
 		 */
 		String fallbackValue = tea.get();
-		System.out.println("coffee.orElse(fallbackValue) \t= "+coffee.orElse(fallbackValue));
+		System.out.println("coffee.orElse() \t= "+coffee.orElse(fallbackValue));
 		
 		System.out.println("========================================");
 		Optional<String>  emptyOption = Optional.empty();
-		System.out.println("emptyOption.or(supplier) \t= "+emptyOption.or(supplier));
+		System.out.println("emptyOption.or() \t= "+emptyOption.or(supplier));
 		
-		System.out.println("or()		- Supplier executes only when Optional is empty");
-		System.out.println("orElse()	- Argument is evaluated before the method call, even when Optional has a value");
+		System.out.println("or()     - Supplier executes only when Optional is empty");
+		System.out.println("orElse() - Argument is evaluated before the method call, even when Optional has a value");
+	
+		System.out.println("key takeaway01: or() does lazy evaluation so its good for performance");
 	
 		System.out.println("========================================");
-		System.out.println("key takeaway: or() does lazy evaluation so its good for performance");
-	
+		
+		System.out.println("coffee.orElseGet() \t\t= "+coffee.orElseGet(() -> supplier.get().get()));
+		System.out.println("emptyOption.orElseGet() \t= "+emptyOption.orElseGet(() -> supplier.get().get()));
+
+		System.out.println("key takeaway02: if we want lazy evaluation with orElse(), then we can use orElseGet()");
 	}
 	
 }
